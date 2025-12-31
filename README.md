@@ -1,80 +1,74 @@
-# My Application README
+# MyEvent - Plateforme de Gestion d'Événements
 
-- [ ] TODO Replace or update this README with instructions relevant to your application
+MyEvent est une application web moderne de billetterie et de gestion d'événements. Elle permet aux organisateurs de créer et publier des événements, aux clients de réserver leurs places en ligne, et aux administrateurs de piloter l'activité globale de la plateforme via un tableau de bord complet.
 
-## Project Structure
+## Technologies utilisées
 
-This project has the following structure:
+L'application repose sur une stack technologique robuste et évolutive :
+
+* **Frontend :** [Vaadin Flow](https://vaadin.com/) (Interface Java native sans JavaScript requis).
+* **Backend :** [Spring Boot 3+](https://spring.io/projects/spring-boot).
+* **Sécurité :** [Spring Security](https://spring.io/projects/spring-security) (Gestion des rôles ADMIN, ORGANIZER, CLIENT).
+* **Base de données :** MySQL / PostgreSQL (via Spring Data JPA / Hibernate).
+* **Design :** Lumo Utility Classes & Responsive Layouts.
+
+## Prérequis
+
+Avant de commencer, assurez-vous d'avoir installé :
+* **Java JDK 17** ou version ultérieure.
+* **Maven 3.8+**.
+* **MySQL** (ou un serveur de base de données compatible).
+
+## Configuration de la base de données
+
+1. Créez une base de données nommée `myevent_db`.
+2. Modifiez le fichier `src/main/resources/application.properties` avec vos identifiants :
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/myevent_db?useSSL=false&serverTimezone=UTC
+spring.datasource.username=VOTRE_UTILISATEUR
+spring.datasource.password=VOTRE_MOT_DE_PASSE
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
 
 ```
-src
-├── main/java
-│   └── [application package]
-│       ├── base
-│       │   └── ui
-│       │       ├── ViewToolbar.java
-│       │       └── MainLayout.java
-│       ├── examplefeature
-│       │   ├── ui
-│       │   │   └── TaskListView.java
-│       │   ├── Task.java
-│       │   ├── TaskRepository.java
-│       │   └── TaskService.java                
-│       └── Application.java     
-├── main/resources
-│   ├── META-INF
-│   │   └── resources
-│   │       └── styles.css
-│   └── application.properties 
-└── test/java
-    └── [application package]
-        └── examplefeature
-           └── TaskServiceTest.java                 
+
+## Installation et lancement
+```bash
+git clone [https://github.com/votre-compte/myevent.git](https://github.com/votre-compte/myevent.git)
+cd app
 ```
 
-The main entry point into the application is `Application.java`. This class contains the `main()` method that starts up 
-the Spring Boot application.
-
-The project follows a *feature-based package structure*, organizing code by *functional units* rather than traditional 
-architectural layers. It includes two feature packages: `base` and `examplefeature`.
-
-* The `base` package contains classes meant for reuse across different features, either through composition or 
-  inheritance. You can use them as-is, tweak them to your needs, or remove them.
-* The `examplefeature` package is an example feature package that demonstrates the structure. It represents a 
-  *self-contained unit of functionality*, including UI components, business logic, data access, and an integration test.
-  Once you create your own features, *you'll remove this package*.
-
-
-## Starting in Development Mode
-
-To start the application in development mode, import it into your IDE and run the `Application` class. 
-You can also start the application from the command line by running: 
+## Compiler le projet
 
 ```bash
-./mvnw
+mvn clean install
 ```
 
-## Building for Production
-
-To build the application in production mode, run:
-
+## Lancer l'application
 ```bash
-./mvnw package
+mvn spring-boot:run
 ```
 
-To build a Docker image, run:
+L'application sera accessible à l'adresse suivante : http://localhost:8080.
 
-```bash
-docker build -t my-application:latest .
-```
+### Accès par défaut (Developpement)
 
-If you use commercial components, pass the license key as a build secret:
+Si vous utilisez un DataInitializer au lancement, voici les acces types :
 
-```bash
-docker build --secret id=proKey,src=$HOME/.vaadin/proKey .
-```
+* **Admin** : admin@myevent.com / Password123
+* **Organisateur** : organizer@myevent.com / Password123
+* **Client** : user@myevent.com / Password123
 
-## Next Steps
+### Fonctionnalités clés
 
-The [Building Apps](https://vaadin.com/docs/v25/building-apps) guides contain hands-on advice for adding features to 
-your application.
+* **Dashboard Admin** : Statistiques en temps réel, gestion dynamique des utilisateurs (activation/désactivation), moderation des événements et suivi des reservations.
+* **Espace Organisateur** : Creation d'evenements, suivi des ventes, modification via formulaires dedies.
+* **Portail Client** : Recherche par filtres dynamiques (Categorie, Ville, Date), reservation de tickets avec generation de codes uniques.
+* **Responsive Design** : Interface adaptee aux mobiles grace au Drawer menu et aux grilles fluides.
+
+---
+Copyright 2025 MyEvent Project - Developpe avec passion.
